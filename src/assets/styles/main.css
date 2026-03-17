@@ -1,0 +1,163 @@
+/* ============================================================
+   MAIN CSS — Global utilities & typography
+   ============================================================ */
+
+@import './_tokens.css';
+@import './_reset.css';
+
+/* ── Fonts ───────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--text-faint); border-radius: var(--radius-full); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Section base ────────────────────────────────────────── */
+.section {
+  position: relative;
+  width: 100%;
+  padding: var(--space-3xl) var(--space-2xl);
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+}
+
+/* ── Section label ───────────────────────────────────────── */
+.section-number {
+  position: absolute;
+  top: var(--space-xl);
+  right: var(--space-2xl);
+  font-family: var(--font-mono);
+  font-size: clamp(5rem, 12vw, 12rem);
+  font-weight: 700;
+  color: var(--text-faint);
+  opacity: 0.18;
+  user-select: none;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Typography helpers ──────────────────────────────────── */
+.heading-xl {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 8vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.heading-lg {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.heading-md {
+  font-family: var(--font-sans);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.body-lg {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: var(--space-xl) 0;
+}
+
+/* ── Clip text reveal helper ─────────────────────────────── */
+.clip-wrap {
+  overflow: hidden;
+  display: block;
+}
+
+/* ── Accent highlight ────────────────────────────────────── */
+.highlight {
+  color: var(--accent);
+}
+
+/* ── Magnetic button ─────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.9rem 2rem;
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  transition: background 0.3s var(--ease-out-expo),
+              color 0.3s var(--ease-out-expo),
+              transform 0.3s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+  cursor: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: #9dffb8;
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Tag/badge ───────────────────────────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  background: var(--surface);
+  color: var(--text-muted);
+  transition: border-color 0.25s, color 0.25s, background 0.25s;
+}
+
+.tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* ── GSAP reveal helpers ─────────────────────────────────── */
+.will-animate {
+  opacity: 0;
+}
